@@ -37,20 +37,21 @@
     </h1>
 
     <nav class="side-nav" aria-label="Sections">
-        <a href="#cc1">CC1: Two basic charts</a>
-        <a href="#cc2">CC2: Economics Observatory</a>
+        <a href="#cc1">CC1: Hosting</a>
+        <a href="#cc2">CC2: Building</a>
         <a href="#cc3">CC3: Policy Debate</a>
-        <a href="#cc4">CC4: Chart Replication</a>
-        <a href="#cc5">CC5: Data via API and Scraper</a>
-        <a href="#cc6">CC6: Devolution Dashboard</a>
-        <a href="#cc7">CC7: Mapping</a>
+        <a href="#cc4">CC4: Replication</a>
+        <a href="#cc5">CC5: Accessing Data</a>
+        <a href="#cc6">CC6: Loops</a>
+        <a href="#cc7">CC7: Maps</a>
         <a href="#cc8">CC8: Big Data</a>
         <a href="#cc9">CC9: Interactivity</a>
+        <a href="#cc10">CC10: Advanced Analysis and Machine Learning</a>
     </nav>
 
     <section id="cc1">
         <div class="chart-description">
-            <h2>CC1: Two basic charts</h2>
+            <h2>CC1: Hosting</h2>
             <p> 
                 Two basic charts from the Economics Observatory and Richard Davies' library for the first coding task.
             </p>
@@ -74,7 +75,7 @@
 
     <section id="cc2">
         <div class="chart-description">
-            <h2>CC2: Two Charts from the Economics Observatory</h2>
+            <h2>CC2: Building</h2>
             <p> 
                 This section provides two graphs created on the economics observatory website. The first graph shows UK public sector debt over time. The second shows public sector debt in the United States.
             </p>
@@ -128,7 +129,7 @@
 
     <section id="cc4">
         <div class="chart-description">
-            <h2> CC4: Chart Replication</h2>
+            <h2> CC4: Replication</h2>
             <p> 
                 Below I reproduce and then improve a chart from the Financial Times. 
                 The chart originally appears in an article titled "Taming the four horsemen of the infocalypse," which was published on 27 November 2025.
@@ -166,7 +167,7 @@
 
     <section id="cc5">
         <div class="chart-description">
-            <h2> CC5: Accessing Data via API and Scraper </h2>
+            <h2> CC5: Accessing Data </h2>
             <p> 
                 Below I have two graphs that demonstrate two different methods to access data.
             </p>
@@ -205,9 +206,9 @@
 
     <section id="cc6">
         <div class="chart-description">
-            <h2> CC6: Devolution Dashboard </h2>
+            <h2> CC6: Loops </h2>
             <p> 
-                Follow the link below to access the Devolution Dashboard.
+                Follow the link below to access the Devolution Dashboard, the task for the loops challenge.
             </p>
         </div>
 
@@ -216,7 +217,7 @@
 
     <section id="cc7">
         <div class="chart-description">
-            <h2> CC7: Mapping </h2>
+            <h2> CC7: Maps </h2>
             <p> 
                 Below I have two maps that cover regions within the UK.
             </p>
@@ -289,6 +290,38 @@
         
         let figure_16_spec = "https://raw.githubusercontent.com/gabriella-turrinelli/gabriella-turrinelli.github.io/refs/heads/main/portfolio_graphs/unemp_by_age.json"; 
         vegaEmbed('#Location16', figure_16_spec) 
+
+    </script>
+
+    <section id="cc10">
+        <div class="chart-description">
+            <h2> CC10: Advanced Analysis and Machine Learning </h2>
+            <p> 
+                One advanced analysis graph and one graph using machine learning.
+            </p>
+        </div>
+
+        <p> 
+            The below graph uses advanced analysis to create a heat map of youth unemployment across regions and time.
+        </p>
+        <figure id="Location17"></figure>      
+        
+        <p> 
+            Next, I'll examine the hypothesis that using k-means clustering by unemployment rate, GDP per capita, and NEET rate will result in groups mirroring Italy's regions.
+        </p>
+        <figure id="Location18"></figure>
+        <p> 
+            The clusters are generally grouped by region, though not precisely. The north is split in two clusters and the south is grouped with the islands.
+        </p>
+    </section>
+
+    <script>
+
+        let figure_17_spec = "https://raw.githubusercontent.com/gabriella-turrinelli/gabriella-turrinelli.github.io/refs/heads/main/portfolio_graphs/cc10_heat_map.json"; 
+        vegaEmbed('#Location17', figure_17_spec) 
+        
+        let figure_18_spec = "https://raw.githubusercontent.com/gabriella-turrinelli/gabriella-turrinelli.github.io/refs/heads/main/portfolio_graphs/cc10_clusters.json"; 
+        vegaEmbed('#Location18', figure_18_spec) 
 
     </script>
 
