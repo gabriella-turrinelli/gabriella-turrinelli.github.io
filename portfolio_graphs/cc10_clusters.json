@@ -1,0 +1,89 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Italian regions grouped by youth unemployment and income",
+  "width": 450,
+  "height": 550,
+  "projection": {"type": "mercator"},
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/gabriella-turrinelli/gabriella-turrinelli.github.io/refs/heads/main/portfolio_data/italy_nuts2.geojson",
+        "format": {"property": "features"}
+      },
+      "transform": [
+        {"filter": "substring(datum.properties.NUTS_ID, 0, 2) == 'IT'"}
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#d9d5cc",
+        "stroke": "white",
+        "strokeWidth": 0.5
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/gabriella-turrinelli/gabriella-turrinelli.github.io/refs/heads/main/portfolio_data/italy_nuts1.geojson",
+        "format": {"property": "features"}
+      },
+      "transform": [
+        {"filter": "substring(datum.properties.NUTS_ID, 0, 2) == 'IT'"},
+        {
+          "lookup": "properties.NUTS_ID",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/gabriella-turrinelli/gabriella-turrinelli.github.io/refs/heads/main/portfolio_data/italy_clusters.csv",
+              "format": {
+                "type": "csv",
+                "parse": {
+                  "unemp_pre_covid": "number",
+                  "gdp_pc": "number",
+                  "neet_rate": "number"
+                }
+              }
+            },
+            "key": "region_code",
+            "fields": [
+              "region_name",
+              "nuts1",
+              "cluster_label",
+              "unemp_pre_covid",
+              "gdp_pc",
+              "neet_rate"
+            ]
+          }
+        },
+        {"filter": "isValid(datum.cluster_label)"}
+      ],
+      "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.5},
+      "encoding": {
+        "color": {
+          "field": "cluster_label",
+          "type": "nominal",
+          "title": "Cluster",
+          "scale": {"scheme": "set2"}
+        },
+        "tooltip": [
+          {"field": "region_name", "type": "nominal", "title": "Region"},
+          {"field": "nuts1", "type": "nominal", "title": "NUTS 1"},
+          {"field": "cluster_label", "type": "nominal", "title": "Cluster"},
+          {
+            "field": "unemp_pre_covid",
+            "type": "quantitative",
+            "title": "Youth unemp. 2016-19 (%)"
+          },
+          {
+            "field": "gdp_pc",
+            "type": "quantitative",
+            "title": "GDP per capita"
+          },
+          {
+            "field": "neet_rate",
+            "type": "quantitative",
+            "title": "NEET rate (%)"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {}
+}

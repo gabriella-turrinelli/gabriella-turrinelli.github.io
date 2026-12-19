@@ -1,0 +1,65 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "url": "https://raw.githubusercontent.com/gabriella-turrinelli/gabriella-turrinelli.github.io/refs/heads/main/project_data/youth_unemp_by_region.csv",
+    "format": {"type": "csv", "parse": {"total": "number", "year": "number"}}
+  },
+  "title": {
+    "text": "Youth unemployment by region - heat map",
+    "subtitle": "Unemployment rate (%), ages 20 to 29, regions ordered north to south. Source: Eurostat. White cells = suppressed data. Valle d'Aosta omitted (no data).",
+    "subtitleFontStyle": "italic",
+    "subtitleFontSize": 10,
+    "anchor": "start",
+    "color": "black"
+  },
+  "width": 400,
+  "height": 300,
+  "transform": [
+    {"filter": "datum.age_range == '20 to 29'"},
+    {"filter": "indexof(datum.region, 'Aosta') < 0"}
+  ],
+  "mark": "rect",
+  "encoding": {
+    "x": {"field": "year", "type": "ordinal", "title": "Year"},
+    "y": {
+      "field": "region",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "Valle d’Aosta/Vallée d’Aoste",
+        "Piemonte",
+        "Liguria",
+        "Lombardia",
+        "Provincia Autonoma di Bolzano/Bozen",
+        "Provincia Autonoma di Trento",
+        "Veneto",
+        "Friuli-Venezia Giulia",
+        "Emilia-Romagna",
+        "Toscana",
+        "Umbria",
+        "Marche",
+        "Lazio",
+        "Abruzzo",
+        "Molise",
+        "Campania",
+        "Puglia",
+        "Basilicata",
+        "Calabria",
+        "Sicilia",
+        "Sardegna"
+      ]
+    },
+    "color": {
+      "field": "total",
+      "type": "quantitative",
+      "title": "Rate (%)",
+      "scale": {"scheme": "orangered"}
+    },
+    "tooltip": [
+      {"field": "region", "title": "Region"},
+      {"field": "year", "title": "Year"},
+      {"field": "total", "title": "Rate"}
+    ]
+  },
+  "config": {"view": {"stroke": "transparent"}}
+}
