@@ -26,7 +26,10 @@
         <p class="rubric">A dashboard of six charts, using loops to show difference in income growth over time across regions in the UK.</p>
         <p id="message">
             These charts use regional gross disposable household income data from NOMIS, via the Office of National Statistics.
-            The data is downloaded using the following notebook: https://colab.research.google.com/drive/1GS9TvCA7FioGSPueEPrBtyKxxCHtIMeH?usp=sharing.
+            The data is downloaded using the notebook below.
+        </p>
+        <p>
+            <a class="button" href="https://colab.research.google.com/drive/1GS9TvCA7FioGSPueEPrBtyKxxCHtIMeH?usp=sharing" target="_blank" rel="noopener noreferrer">Open the notebook in Colab</a>
         </p>
     </div>
 
@@ -66,13 +69,11 @@
             }
         };
 
-        // 2. THE LIST TO LOOP OVER: one series code per chart
-        //    Use the same codes as your list in DS5_2, e.g. ["UNRATE", "CPIAUCSL", ...]
+        // 2. THE LIST TO LOOP OVER
         let seriesCodes = ['North_East', 'North_West', 'London', 'Wales', 'Scotland', 'Northern_Ireland'];
         let seriesNames = ['North East', 'North West', 'London', 'Wales', 'Scotland', 'Northern Ireland'];
 
-        // 3. WHERE THE DATA FILES ARE: the "data" folder next to this HTML file (ending in /).
-        //    You could also use a full link, e.g. the raw GitHub link to a data folder.
+        // 3. WHERE THE DATA FILES ARE
         let baseUrl = "https://raw.githubusercontent.com/gabriella-turrinelli/gabriella-turrinelli.github.io/refs/heads/main/portfolio_data/";
 
         // A conditional: if the list is still empty, show a reminder on the page
@@ -80,7 +81,7 @@
             document.getElementById("message").textContent = "No charts yet: add your series codes to seriesCodes in the JavaScript.";
         }
 
-        // 4. THE LOOP: runs once for each series (i = 0, 1, 2, ... up to the length of the list)
+        // 4. THE LOOP
         for (let i = 0; i < seriesCodes.length; i++) {
 
             // Make a fresh copy of the template, so each chart has its own settings
