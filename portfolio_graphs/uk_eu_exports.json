@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Total Fertility Rate, Republic of Korea",
+  "description": "UK and EU Export Rates as Percent of GDP",
   "data": {
     "url": "https://api.worldbank.org/v2/country/gbr;eu/indicator/NE.EXP.GNFS.ZS?format=json&per_page=1000",
     "format": {"property": "[1]"}
@@ -8,7 +8,7 @@
   "transform": [{"filter": "datum.value != null"}],
   "mark": "line",
   "title": {
-    "text": "Reliance on Exports in the Uk versus EU",
+    "text": "Reliance on Exports in the UK versus EU",
     "subtitle": "Exports of goods and services, % of GDP"
   },
   "height": 300,
